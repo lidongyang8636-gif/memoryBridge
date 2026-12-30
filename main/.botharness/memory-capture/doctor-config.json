@@ -1,0 +1,11 @@
+{
+  "schema_version": "1",
+  "orphan_grace_ms": 86400000,
+  "owner": "memory-maintenance",
+  "review_period": "P1D",
+  "measurement_window": {
+    "mode": "quiesce",
+    "requires_no_inflight_capture": true,
+    "description": "M1 structural health is measured from a quiesce snapshot; open segments are reported separately while live capture is active."
+  }
+}

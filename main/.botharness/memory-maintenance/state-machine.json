@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "initial": "pending",
+  "states": [
+    "pending",
+    "claimed",
+    "approved",
+    "applying",
+    "applied",
+    "rejected",
+    "blocked",
+    "unknown",
+    "superseded"
+  ],
+  "transitions": {
+    "pending": [
+      "claimed",
+      "rejected",
+      "blocked"
+    ],
+    "claimed": [
+      "approved",
+      "blocked",
+      "unknown"
+    ],
+    "approved": [
+      "applying",
+      "blocked"
+    ],
+    "applying": [
+      "applied",
+      "unknown",
+      "blocked"
+    ],
+    "applied": [
+      "superseded"
+    ],
+    "rejected": [],
+    "blocked": [],
+    "unknown": [],
+    "superseded": []
+  },
+  "decisions": "CONTRACT.p3a.md"
+}

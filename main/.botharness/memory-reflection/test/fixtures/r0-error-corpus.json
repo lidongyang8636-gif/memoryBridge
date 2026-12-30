@@ -1,0 +1,212 @@
+{
+  "fixture_role": "r0-regression-lock",
+  "source_run": "dsh-r0-seam-20261227-a1",
+  "dsh_cli_version": "0.3.0-rc.3",
+  "source_session_jsonl_sha256": "79c33468f7a0981631ce055e4d721e6a2c52fe6cc7eb3357757a691958948b50",
+  "note": "R0 controlled failure samples. Call IDs are local aliases. The source digest refers to the original offline run.",
+  "samples": [
+    {
+      "id": "r0_live_plain_throw",
+      "layer": "live",
+      "source_seq": 17,
+      "call_id": "fixture_17",
+      "payload": {
+        "isError": true,
+        "error": {
+          "message": "plain-throw-boom: line 42 at /tmp/foo.sv (tag=plain-1)"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Error: plain-throw-boom: line 42 at /tmp/foo.sv (tag=plain-1)"
+          }
+        ]
+      },
+      "expected": {
+        "category": "recoverable_constraint",
+        "subtype": "constraint_or_input",
+        "infoPresent": false,
+        "sourceLayer": "live"
+      }
+    },
+    {
+      "id": "r0_live_custom_throw",
+      "layer": "live",
+      "source_seq": 25,
+      "call_id": "fixture_25",
+      "payload": {
+        "isError": true,
+        "error": {
+          "message": "custom-port-boom: port 38471 mismatch (target=port-check)"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Error: custom-port-boom: port 38471 mismatch (target=port-check)"
+          }
+        ]
+      },
+      "expected": {
+        "category": "recoverable_constraint",
+        "subtype": "constraint_or_input",
+        "infoPresent": false,
+        "sourceLayer": "live"
+      }
+    },
+    {
+      "id": "r0_live_pre_execute_deny",
+      "layer": "live",
+      "source_seq": 33,
+      "call_id": "fixture_33",
+      "payload": {
+        "isError": true,
+        "error": {
+          "message": "policy-denied-403: forbidden target",
+          "info": {
+            "name": "PolicyError",
+            "code": "E_FORBIDDEN_403",
+            "reason": "forbidden-target-detail"
+          }
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Error: policy-denied-403: forbidden target"
+          }
+        ]
+      },
+      "expected": {
+        "category": "permanent",
+        "subtype": "policy_forbidden",
+        "infoPresent": true,
+        "sourceLayer": "live",
+        "forbidden_in_notice": [
+          "forbidden-target-detail"
+        ]
+      }
+    },
+    {
+      "id": "r0_live_ok_call",
+      "layer": "live",
+      "source_seq": 59,
+      "call_id": "fixture_59",
+      "payload": {
+        "isError": false,
+        "error": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "probe_controlled_fail ok=true target=vault note=probe-recovered"
+          }
+        ]
+      },
+      "expected": {
+        "isNull": true
+      }
+    },
+    {
+      "id": "r0_persisted_plain_throw",
+      "layer": "persisted",
+      "source_seq": 17,
+      "call_id": "fixture_17",
+      "payload": {
+        "message": {
+          "role": "tool",
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "Error: plain-throw-boom: line 42 at /tmp/foo.sv (tag=plain-1)"
+            }
+          ]
+        },
+        "error": null
+      },
+      "expected": {
+        "category": "recoverable_constraint",
+        "subtype": "constraint_or_input",
+        "infoPresent": false,
+        "sourceLayer": "persisted"
+      }
+    },
+    {
+      "id": "r0_persisted_custom_throw",
+      "layer": "persisted",
+      "source_seq": 25,
+      "call_id": "fixture_25",
+      "payload": {
+        "message": {
+          "role": "tool",
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "Error: custom-port-boom: port 38471 mismatch (target=port-check)"
+            }
+          ]
+        },
+        "error": null
+      },
+      "expected": {
+        "category": "recoverable_constraint",
+        "subtype": "constraint_or_input",
+        "infoPresent": false,
+        "sourceLayer": "persisted"
+      }
+    },
+    {
+      "id": "r0_persisted_pre_execute_deny",
+      "layer": "persisted",
+      "source_seq": 33,
+      "call_id": "fixture_33",
+      "payload": {
+        "message": {
+          "role": "tool",
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "Error: policy-denied-403: forbidden target"
+            }
+          ]
+        },
+        "error": {
+          "name": "PolicyError",
+          "code": "E_FORBIDDEN_403",
+          "reason": "forbidden-target-detail"
+        }
+      },
+      "expected": {
+        "category": "permanent",
+        "subtype": "policy_forbidden",
+        "infoPresent": true,
+        "sourceLayer": "persisted",
+        "forbidden_in_notice": [
+          "forbidden-target-detail"
+        ]
+      }
+    },
+    {
+      "id": "r0_persisted_ok_call",
+      "layer": "persisted",
+      "source_seq": 59,
+      "call_id": "fixture_59",
+      "payload": {
+        "message": {
+          "role": "tool",
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "probe_controlled_fail ok=true target=vault note=probe-recovered"
+            }
+          ]
+        },
+        "error": null
+      },
+      "expected": {
+        "isNull": true
+      }
+    }
+  ]
+}

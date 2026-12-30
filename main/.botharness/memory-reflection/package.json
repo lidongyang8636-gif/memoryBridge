@@ -1,0 +1,26 @@
+{
+  "name": "dsh-memory-reflection",
+  "version": "0.2.0",
+  "description": "Session-scoped tool failure reflection context for DSH",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./plugin": "./plugin.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.mjs",
+    "plugin.mjs",
+    "classifier.mjs",
+    "fingerprint.mjs",
+    "notice.mjs",
+    "retrieval.mjs",
+    "distill.mjs",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "engines": { "node": ">=20", "dsh": ">=0.2.1-0 <0.3.0-0 || >=0.3.0-rc.3 <0.4.0-0" },
+  "dsh": { "manifestVersion": 1, "bundle": { "patch": "./cordis.patch.yml" } }
+}

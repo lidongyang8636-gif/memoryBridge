@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "memory://schemas/memory/context-packet-v2.json",
+  "title": "MemoryContextPacketV2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "plan_id", "content", "evidence", "catalog", "bytes", "degraded"],
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pointer_id", "asset_id", "object_hash", "locator", "repo_commit", "manifest_path"],
+      "properties": {
+        "pointer_id": { "type": "string", "pattern": "^ptr_[0-9A-HJKMNP-TV-Z]{26}$" },
+        "asset_id": { "type": "string", "minLength": 1 },
+        "object_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "locator": { "type": "string", "minLength": 1 },
+        "repo_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "manifest_path": { "type": "string", "pattern": "^source-manifest/.+\\.jsonl$" },
+        "capture_id": { "type": ["string", "null"] },
+        "segment_hash": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "const": 2 },
+    "plan_id": { "type": "string", "minLength": 1 },
+    "content": { "type": "string" },
+    "bytes": { "type": "integer", "minimum": 0 },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_status"],
+        "properties": {
+          "memory_id": { "type": "string", "minLength": 1 },
+          "evidence_refs": { "type": "array" },
+          "citations": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/citation" }
+          },
+          "compressed": { "type": "boolean" },
+          "original_bytes": { "type": "integer", "minimum": 0 },
+          "fallback_reason": { "type": "string" },
+          "channel": { "type": "string", "enum": ["unit", "evidence"] },
+          "event_id": { "type": "string" },
+          "session_id": { "type": "string" },
+          "seq": { "type": "integer", "minimum": 0 },
+          "type": { "type": "string" },
+          "object_hash": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+          "event_hash": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+          "source_status": { "type": "string", "enum": ["verified", "unverified", "missing", "unknown"] }
+        }
+      }
+    },
+    "catalog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["memory_id", "title", "source_status", "freshness", "citations"],
+        "properties": {
+          "memory_id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string" },
+          "source_status": { "type": "string", "enum": ["verified", "unverified", "missing", "unknown"] },
+          "freshness": { "type": "string", "enum": ["current", "stale", "unknown"] },
+          "citations": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/citation" }
+          }
+        }
+      }
+    },
+    "degraded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["channel", "reason"],
+        "properties": {
+          "channel": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "version_bound": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["index_revision", "repo_commits", "bound"],
+      "properties": {
+        "forest_revision": { "type": ["string", "null"] },
+        "index_revision": { "type": "string" },
+        "repo_commits": { "type": "object", "additionalProperties": { "type": "string" } },
+        "bound": { "type": "boolean" }
+      }
+    },
+    "retrieval_engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "implementation_version", "config_hash", "strategy", "top_k", "budget_bytes", "rrf_k", "tokenizer"],
+      "properties": {
+        "provider": { "type": "string", "minLength": 1 },
+        "implementation_version": { "type": "string", "minLength": 1 },
+        "config_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "strategy": { "type": "string", "minLength": 1 },
+        "top_k": { "type": "integer", "minimum": 0, "maximum": 200 },
+        "budget_bytes": { "type": "integer", "minimum": 0 },
+        "rrf_k": { "type": "integer", "minimum": 1 },
+        "tokenizer": { "type": "string", "minLength": 1 },
+        "recall_mode": { "type": "string", "enum": ["v2-projection"] },
+        "icu_version": { "type": ["string", "null"], "minLength": 1 },
+        "projection": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["version", "mode", "stopword_profile", "icu"],
+          "properties": {
+            "version": { "type": "string", "minLength": 1 },
+            "mode": { "type": "string", "enum": ["segmenter", "ngram2"] },
+            "stopword_profile": { "type": "string", "enum": ["keep_neg", "fts_only", "drop_neg"] },
+            "icu": { "type": ["string", "null"] }
+          }
+        },
+        "no_match_policy": { "type": "object" }
+      }
+    },
+    "packet_mode": { "type": "string", "enum": ["original", "compressed"] }
+  }
+}

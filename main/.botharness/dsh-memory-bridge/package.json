@@ -1,0 +1,30 @@
+{
+  "name": "dsh-memory-bridge",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Local DSH bundle for memoryBridge recall, capture, reflection, RecallPlan domain pack mount & R5 observation CLI, read-only/propose tools, and unified memory CLI.",
+  "main": "./index.mjs",
+  "bin": {
+    "memory": "./cli.mjs"
+  },
+  "exports": {
+    ".": "./index.mjs",
+    "./recall": "./recall.mjs",
+    "./capture": "./capture.mjs",
+    "./reflection": "./reflection.mjs",
+    "./tools": "./tools.mjs",
+    "./recallplan": "./recallplan.mjs",
+    "./cli": "./cli.mjs"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.3.0-rc.3 <0.4.0-0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

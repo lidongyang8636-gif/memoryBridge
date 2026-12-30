@@ -1,0 +1,16 @@
+- insert:
+    - id: memory-bridge-pilot
+      name: dsh-memory-bridge/recall
+      disabled: true
+    - id: memory-bridge-capture
+      name: dsh-memory-bridge/capture
+      disabled: true
+    - id: memory-bridge-tools
+      name: dsh-memory-bridge/tools
+      disabled: true
+    - id: memory-bridge-reflection
+      name: dsh-memory-bridge/reflection
+      disabled: true
+    - id: memory-bridge-recallplan
+      name: dsh-memory-bridge/recallplan
+      disabled: true

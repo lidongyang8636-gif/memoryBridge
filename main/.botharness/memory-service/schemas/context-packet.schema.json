@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "memory://schemas/memory/context-packet.json",
+  "title": "MemoryContextPacket",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "plan_id", "content", "evidence", "bytes", "degraded", "retrieval_engine"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "plan_id": { "type": "string", "minLength": 1 },
+    "content": { "type": "string" },
+    "bytes": { "type": "integer", "minimum": 0 },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_status"],
+        "properties": {
+          "memory_id": { "type": "string", "pattern": "^mru_[0-9A-HJKMNP-TV-Z]{26}$" },
+          "evidence_refs": { "type": "array" },
+          "channel": { "type": "string", "enum": ["unit", "evidence"] },
+          "event_id": { "type": "string" },
+          "session_id": { "type": "string" },
+          "seq": { "type": "integer", "minimum": 0 },
+          "type": { "type": "string" },
+          "object_hash": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+          "event_hash": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+          "source_status": { "type": "string", "enum": ["verified", "unverified", "missing", "unknown"] }
+        }
+      }
+    },
+    "degraded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["channel", "reason"],
+        "properties": {
+          "channel": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "version_bound": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["index_revision", "repo_commits", "bound"],
+      "properties": {
+        "forest_revision": { "type": ["string", "null"] },
+        "index_revision": { "type": "string" },
+        "repo_commits": { "type": "object", "additionalProperties": { "type": "string" } },
+        "bound": { "type": "boolean" }
+      }
+    },
+    "retrieval_engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "implementation_version", "config_hash", "strategy", "top_k", "budget_bytes", "rrf_k", "tokenizer"],
+      "properties": {
+        "provider": { "type": "string", "minLength": 1 },
+        "implementation_version": { "type": "string", "minLength": 1 },
+        "config_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "strategy": { "type": "string", "minLength": 1 },
+        "top_k": { "type": "integer", "minimum": 0, "maximum": 200 },
+        "budget_bytes": { "type": "integer", "minimum": 0 },
+        "rrf_k": { "type": "integer", "minimum": 1 },
+        "tokenizer": { "type": "string", "minLength": 1 },
+        "no_match_policy": { "type": "object" }
+      }
+    },
+    "packet_mode": { "type": "string", "enum": ["original", "compressed"] }
+  }
+}
