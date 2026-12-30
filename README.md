@@ -6,6 +6,8 @@ memoryBridge 把会话证据保存在本地，按项目和权限检索，在任�
 
 [快速开始](#quickstart) · [工作原理](#how-it-works) · [接入 DSH](#install) · [实验结果](#evidence) · [开发与运维](#reference)
 
+**开源许可**　memoryBridge 采用 [MIT 许可证](LICENSE)。DSH 模板来源及版权见[第三方声明](THIRD_PARTY_NOTICES.md)。
+
 > 在一次模拟提交里，工具接受了旧参数 `ramp_ms=10`，还返回了成功。直到第三次调用撞上提交上限，Agent 才收到提醒。前两次错误已经落地。要让记忆在这里起作用，Agent 得在提交前看到约束，还得能查清楚当前值为什么是 `45`。[Phase C 记录摘要](main/docs/memoryBridge_模型实验与工程验证总览.md#phase-c)
 
 **脱敏源码快照**　此仓收录五插件组合包的运行时依赖、运维 CLI、本地回归测试与汇总结果。开发仓历史、原始会话、运行账本和本机配置保存在离线归档中。下文标签与提交号对应开发仓。
@@ -90,6 +92,15 @@ R5 以原始 `request_id` 为单位，把多轮运行记录关联到同一份委
 
 <a id="install"></a>
 ## 接入 DSH
+
+五个插件默认关闭。启用采集后，用户和助手的消息正文可写入本机。使用远程模型时，挂载的知识与召回的证据可随请求发送至推理服务。[数据保存、传输与清理](PRIVACY.md)
+
+使用 GitHub Release 的预构建包时，在下载目录执行以下两条命令。第一条输出的 SHA-256 应与发布页一致，确认后执行第二条。
+
+```powershell
+Get-FileHash ./dsh-memory-bridge-0.4.0.tgz -Algorithm SHA256
+dsh plugin --profile memory-demo add ./dsh-memory-bridge-0.4.0.tgz
+```
 
 从源码生成自包含的 `.tgz`，用单独的 `memory-demo` profile 试装。打包脚本使用随 Node.js 安装的 npm。直接读取打包结果中的路径，可以跟随实际包版本。
 

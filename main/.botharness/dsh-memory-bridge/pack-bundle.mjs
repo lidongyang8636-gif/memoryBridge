@@ -189,8 +189,16 @@ export function buildStandaloneBundle({
     }
 
     // 2. Copy static metadata files
-    for (const staticFile of ['cordis.patch.yml', 'README.md']) {
-      const srcPath = path.join(bundleDir, staticFile);
+    const repoRoot = path.resolve(botharnessRoot, '../..');
+    const metadata = {
+      'cordis.patch.yml': bundleDir,
+      'README.md': bundleDir,
+      'LICENSE': repoRoot,
+      'THIRD_PARTY_NOTICES.md': repoRoot,
+      'PRIVACY.md': repoRoot,
+    };
+    for (const [staticFile, sourceDir] of Object.entries(metadata)) {
+      const srcPath = path.join(sourceDir, staticFile);
       const dstPath = path.join(stageDir, staticFile);
       copyFileSync(srcPath, dstPath);
       recordFile(staticFile, readFileSync(dstPath));
@@ -210,6 +218,7 @@ export function buildStandaloneBundle({
     const stagePkg = {
       name: pkg.name,
       version: pkg.version,
+      license: pkg.license,
       private: true,
       type: pkg.type,
       description: pkg.description,
@@ -218,8 +227,7 @@ export function buildStandaloneBundle({
       exports: pkg.exports,
       files: [
         ...ROOT_ENTRYPOINTS,
-        'cordis.patch.yml',
-        'README.md',
+        ...Object.keys(metadata),
         'bundle-manifest.json',
         'packages/**',
       ],

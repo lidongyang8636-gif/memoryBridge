@@ -1,6 +1,7 @@
 {
   "name": "dsh-memory-bridge",
   "version": "0.4.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "Local DSH bundle for memoryBridge recall, capture, reflection, RecallPlan domain pack mount & R5 observation CLI, read-only/propose tools, and unified memory CLI.",

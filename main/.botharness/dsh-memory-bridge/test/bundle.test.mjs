@@ -218,6 +218,13 @@ test('6. standalone .tgz installs cleanly into isolated DSH_HOME with all 7 expo
 
     // Probe all 7 exports and bin.memory directly from installed profile node_modules (outside repo)
     const profileDir = path.join(tmpDshHome, 'profiles', 'bundle-e2e');
+    const installedRoot = path.join(profileDir, 'node_modules', 'dsh-memory-bridge');
+    const installedPackage = JSON.parse(await readFile(path.join(installedRoot, 'package.json'), 'utf8'));
+    assert.equal(installedPackage.license, 'MIT');
+    for (const document of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'PRIVACY.md']) {
+      const original = await readFile(path.resolve(BUNDLE_DIR, '../../..', document));
+      assert.deepEqual(await readFile(path.join(installedRoot, document)), original);
+    }
     const probeCode = `
       const root = await import('dsh-memory-bridge');
       const recall = await import('dsh-memory-bridge/recall');

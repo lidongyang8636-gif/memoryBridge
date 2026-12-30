@@ -1,5 +1,7 @@
 # dsh-memory-bridge（`0.4.0` · DSH 组合包 + 独立 `.tgz` 发布包）
 
+memoryBridge 1.0 的 DSH 安装包版本为 0.4.0。安装包根目录提供 `LICENSE`（MIT）、`THIRD_PARTY_NOTICES.md` 和 `PRIVACY.md`。启用采集前请确认存储位置、访问权限与模型服务的数据处理范围。
+
 遵循 `@deepseek-ai/dsh` 组合包规范（`dsh.bundle.patch` + 包名子路径导出），将以下 5 个插件与统一 CLI 收拢为一个组合包，同时提供零依赖独立 `.tgz` 打包脚本 `pack-bundle.mjs`（可脱离工作区安装）：
 
 - `dsh-memory-bridge/recall` → `../memory-host-pilot/plugin.mjs`（会话启动与 Compact 后确定性挂载）
